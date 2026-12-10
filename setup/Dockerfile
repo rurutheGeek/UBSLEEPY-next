@@ -6,7 +6,9 @@
 FROM python:3.13
 
 # ボイスチャンネルでの音声再生にffmpegを使う（鳴き声クイズ）。
+# ベースの python:3.13 の作り直しを待たず、OS のセキュリティ修正をビルドのときに当てる。
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends ffmpeg \
  && rm -rf /var/lib/apt/lists/*
 
